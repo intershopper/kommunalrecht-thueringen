@@ -44,6 +44,9 @@ def erzeugen(archiv):
             raise ValueError(f"{label} ohne Text")
         if nr == "130b" and "für nichtig erklärt" not in norm:
             raise ValueError("Fußnote zu § 130 b fehlt")
+        # Die Quelle trennt Zellen durch freistehende Tabulatoren (§§ 45 und 45 a).
+        norm = re.sub(r"\n+\t\n+", " ", norm)
+        norm = re.sub(r"\n{3,}", "\n\n", norm)
         # Die Ziffern sind Teil des Gesetzes. Markdown darf sie nicht umnummerieren.
         norm = re.sub(r"^(\d+)\. ", r"\1\\. ", norm.strip(), flags=re.M)
         dateien[nr + ".md"] = (
