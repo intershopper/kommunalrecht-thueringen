@@ -1,0 +1,231 @@
+[
+  {
+    "id": "baumschutzsatzung",
+    "titel": "Baumschutzsatzung",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_baumschutzsatzung.pdf",
+    "hinweis": "Überschrift vom 15.12.1997, Beschluss vom 04.02.1998, ausgefertigt am 16.03.1998. Die Änderung vom 20.11.2006 auf Seite 6 ersetzt in § 9 Abs. 2 den DM-Betrag durch 50.000,00 EUR.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sha256": "0e8a3a3b760c9853e85a31a7210079e4ef77aa2fa3a3fe1c6ee2dbeea6feebb3"
+  },
+  {
+    "id": "wahlentschaedigung",
+    "titel": "Entschädigung für Wahlausschüsse und Wahlvorstände",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_entschaedigungssatzung-wahlausschuss.pdf",
+    "hinweis": "Satzung vom 16.03.2010. Änderung des § 3 Abs. 2 vom 26.04.2023 auf Seite 3 beachten.",
+    "seiten": [
+      1,
+      2,
+      3
+    ],
+    "sha256": "803628ce26e5eac5fce159a3a19b763026e1b06a35fb5f41eb11dfe07b2c357c"
+  },
+  {
+    "id": "geschaeftsordnung",
+    "titel": "Geschäftsordnung des Gemeinderats",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_geschaeftsordnung.pdf",
+    "hinweis": "Geschäftsordnung vom 25.09.2019.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sha256": "f77240764e98cd960ea1c45e69172510746d6d0ca29ffa2a45ac3fc0c7015588"
+  },
+  {
+    "id": "hauptsatzung",
+    "titel": "Hauptsatzung",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_hauptsatzung_mit_aenderungssatzungen.pdf",
+    "hinweis": "Vom 05.11.2019 mit fünf Änderungen ab Seite 9. Die fünfte Änderung zu § 11 Abs. 1 und 5 auf Seite 15 nennt den 01.01.2026 als Inkrafttreten.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "sha256": "3e1fa9a4f1992c187c32cd3f3f56c6eebf73ca780bc9e3bd6a87ad4711db5891"
+  },
+  {
+    "id": "hebesatzung",
+    "titel": "Hebesatz-Satzung für Grundsteuer und Gewerbesteuer",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_hebesatzung.pdf",
+    "hinweis": "Vom 20.11.2024 mit Inkrafttreten am 01.01.2025.",
+    "seiten": [
+      1
+    ],
+    "sha256": "fb8f6f7a4a2006d14d3367d32267472de97d5fad7a01331b36f1527867cc2b42"
+  },
+  {
+    "id": "hundesteuersatzung",
+    "titel": "Hundesteuersatzung",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_hundesteuersatzung_und_aenderungssatzung.pdf",
+    "hinweis": "Ausgefertigt am 08.06.1998. Für § 5 die Änderung vom 20.12.2022 auf Seite 4 mit Wirkung zum 01.01.2023 beachten.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sha256": "d3b6f52e034a5aadeccc9964ef47a838b3f1c8777f3f6b8a52419e2e917ba225"
+  },
+  {
+    "id": "klarstellung-elleben",
+    "titel": "Klarstellungs- und Ergänzungssatzung Elleben",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_klarstellungssatzung_elleben.pdf",
+    "hinweis": "Vom 18.02.2005. Zu § 1 die Änderung vom 28.09.2013 und den Plan auf Seite 6 beachten.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sha256": "e8c2de8d739b9300ab692b178e18714adcf9921bcab5e9982ed1aed75690a49f"
+  },
+  {
+    "id": "klarstellung-guegleben",
+    "titel": "Klarstellungssatzung Gügleben",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_klarstellungssatzung_guegleben.pdf",
+    "hinweis": "Vom 10.03.2006. Für die Abgrenzung den Lageplan im PDF prüfen.",
+    "seiten": [
+      1,
+      2
+    ],
+    "sha256": "ae795ef2da3fb289cad8f5cc32ce8fa7274b3430b99bc7ec7c6e9d66bda14c3a"
+  },
+  {
+    "id": "klarstellung-riechheim",
+    "titel": "Klarstellungssatzung Riechheim",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_klarstellungssatzung_riechheim.pdf",
+    "hinweis": "Vom 19.02.2007. Für die Abgrenzung den Lageplan im PDF prüfen.",
+    "seiten": [
+      1,
+      2
+    ],
+    "sha256": "253006151cc5f2ed486e15589f1b52377e67d6448a2cd3996aa9497b02d0dbd1"
+  },
+  {
+    "id": "gemeinderaeume",
+    "titel": "Kosten- und Benutzungsordnung für Gemeinderäume",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_kostenordnung_gemeinderaeume.pdf",
+    "hinweis": "Vom 15.10.2025 mit Inkrafttreten am 01.01.2026. Vertragsmuster nur im PDF. Die Datumsangabe in § 1 des Musters auf Seite 4 weicht ab.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sha256": "d3d1f23f2bdc0e129e99560fc786734b98815ea4ba25287cce2d0dad43bc622d"
+  },
+  {
+    "id": "strassenreinigung",
+    "titel": "Straßenreinigungssatzung",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_strassenreinigungssatzung.pdf",
+    "hinweis": "Vom 15.10.2010. Für die Schneeräumung die Änderung vom 26.04.2023 zu § 8 und Anlage 1 auf den Seiten 7 und 8 beachten.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "fa9fbc0ee6d51885fa1eb2f4570b3f9307c46ee10781ca2fe16d2e537de821a0"
+  },
+  {
+    "id": "verwaltungskosten",
+    "titel": "Verwaltungskostensatzung",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_verwaltungskostensatzung.pdf",
+    "hinweis": "Vom 15.12.2011 mit Inkrafttreten am 01.01.2012.",
+    "seiten": [
+      1
+    ],
+    "sha256": "38743927f3a6734f6f908cb5c1951a3f1bcc1f8c138af38ff69511833fa98e38"
+  },
+  {
+    "id": "sondernutzungsgebuehren",
+    "titel": "Sondernutzungsgebührensatzung",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_sondernutzungsgebuehrensatzung.pdf",
+    "hinweis": "Vom 15.10.2001 mit Gebührenverzeichnis ab Seite 3. Die Änderung vom 19.01.2012 auf Seite 7 streicht die frühere Nr. 3.09 und ändert die Nummerierung.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sha256": "2c677597b59fb15fbaee1561ca011ebca84db27bd74117c8fc2689b3a4ff2798"
+  },
+  {
+    "id": "sondernutzung",
+    "titel": "Sondernutzungssatzung",
+    "quelle": "https://vg-riechheimer-berg.de/images/satzungen/elleben/el_sondernutzungssatzung.pdf",
+    "hinweis": "Vom 12.02.2007. Änderungen zu §§ 1 und 5 vom 19.01.2012 auf den Seiten 6 und 7 beachten.",
+    "seiten": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sha256": "c22f44e7b91702021128810d7c5db28ba27fcdc5788e2d226b8b0dab214fe380"
+  },
+  {
+    "id": "haushalt-2026",
+    "titel": "Haushaltssatzung 2026",
+    "quelle": "https://vg-riechheimer-berg.de/images/amtsblatt/2026/Amtsblatt_Februar_2026.pdf",
+    "hinweis": "Vom 26.01.2026 im Amtsblatt Februar 2026. Nur der Satzungstext ohne Haushaltsplan.",
+    "seiten": [
+      2
+    ],
+    "sha256": "1e2491ca8c07f6a05225a9f2739baa5509c42ae35a7efd5419164a514fdd353d"
+  },
+  {
+    "id": "gewerbepark-burgenblick",
+    "titel": "Satzungsbeschluss zum Gewerbepark Burgenblick Gügleben",
+    "quelle": "https://vg-riechheimer-berg.de/images/amtsblatt/2026/Amtsblatt_Januar_2026.pdf",
+    "hinweis": "Nur der Satzungstext aus Beschluss 40/2025 vom 18.12.2025 ohne Plan und textliche Festsetzungen. Die Flurstücksangaben weichen von der Genehmigungsbekanntmachung im Juni 2026 ab. Bitte den genehmigten Plan prüfen.",
+    "seiten": [
+      5,
+      6
+    ],
+    "sha256": "ced33428f9b60db65c0d886de7c212a00c92428478c51b7d8032b32950f05cf6"
+  }
+]

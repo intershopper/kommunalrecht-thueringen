@@ -4,6 +4,14 @@
 
 Diese **unamtliche Arbeitsfassung** enthält die Thüringer Gemeinde- und Landkreisordnung (ThürKO) in der Fassung der Bekanntmachung vom 28. Januar 2003. Die [Textquelle Landesrecht.online](https://www.landesrecht.online/TH/Th%C3%BCrKO) nennt als letzte Änderung den 30.12.2025. Der Abruf erfolgte am 29.12.2026. Das Änderungsdatum ist keine Bestätigung der Gültigkeit an einem bestimmten Tag.
 
+## Ortsrecht der Gemeinde Elleben
+
+[Verzeichnis mit Markdown und Originalen](ortsrecht/elleben/README.md) · [Hauptsatzung](ortsrecht/elleben/hauptsatzung.md) · [Baumschutzsatzung](ortsrecht/elleben/baumschutzsatzung.md)
+
+Das zusätzliche Werkzeug `kommunalrecht_fragen` durchsucht auch die Abschriften aus Elleben. Beispiel `{"frage":"Darf ich einen Baum fällen?"}`. Für eine einzelne Satzung `{"frage":"§ 6","bereich":"baumschutzsatzung"}` verwenden. `elleben` begrenzt auf Ortsrecht. Ohne Auswahl beziehen sich reine Paragraphenangaben auf die ThürKO. Bis zu vier örtliche Dokumente mit jeweils bis zu vier passenden Seiten dienen als Einstieg. Auch die übrigen Seiten, Änderungen und den Originalscan prüfen.
+
+Die wöchentliche Onlineprüfung unten betrifft die ThürKO. Für Änderungen am Ortsrecht die VG-Liste, Bekanntmachungen und PDF-Prüfsummen mit `ortsrecht/elleben/index.json` vergleichen. Die Markdown-Seiten sind die Datenquelle. Korrekturen anhand der Originale dort vornehmen und Metadaten und Verweise mit den Tests kontrollieren.
+
 ## Einstieg
 
 - [§ 15 – Unterrichtung und Beratung der Einwohner](thuerko/15.md)
@@ -31,7 +39,7 @@ Node.js 24 genügt. Nach dem Klonen im MCP-Client den absoluten Dateipfad einset
 }
 ```
 
-Der Server liest die Markdown-Dateien beim Start. Er verwendet stdio und öffnet keinen Netzwerkport. Das einzige Werkzeug `thuerko_fragen` erwartet `{"frage":"§ 35 Abs. 1"}` oder eine Frage wie „Sind Gemeinderatssitzungen öffentlich?“. Es liefert bis zu fünf vollständige Paragraphen, Quellen, Änderungsdatum und gegebenenfalls eine redaktionelle Orientierung. Die Themenzuordnung arbeitet mit Suchmustern. Sie kann eine Frage missverstehen. Die Hinweise sind vom Gesetzestext getrennt und ersetzen keine Rechtsberatung.
+Der Server liest die Markdown-Dateien beim Start. Er verwendet stdio und öffnet keinen Netzwerkport. Das Werkzeug `thuerko_fragen` erwartet `{"frage":"§ 35 Abs. 1"}` oder eine Frage wie „Sind Gemeinderatssitzungen öffentlich?“. Es liefert bis zu fünf vollständige Paragraphen, Quellen, Änderungsdatum und gegebenenfalls eine redaktionelle Orientierung. Die Themenzuordnung arbeitet mit Suchmustern. Sie kann eine Frage missverstehen. Die Hinweise sind vom Gesetzestext getrennt und ersetzen keine Rechtsberatung.
 
 ## Pflege
 

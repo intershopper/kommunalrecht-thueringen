@@ -56,3 +56,48 @@ test('MCP über Standardein- und -ausgabe', () => {
   assert.equal(tools.result.tools[0].annotations.readOnlyHint,true)
   assert.equal(antwort.result.structuredContent.fundstellen[0].nr,'35')
 })
+
+const lokal = (frage,bereich='alle') => rpc({...aufruf(frage),params:{name:'kommunalrecht_fragen',arguments:{frage,bereich}}})
+test('Index, PDF-Seiten und Änderungsstände der Gemeinde Elleben', () => {
+  assert.equal(daten.ortsrecht.length,16)
+  assert.equal(daten.ortsrecht.slice(0,14).flatMap(d=>d.seiten).length,82)
+  for(const d of daten.ortsrecht) {
+    assert.ok(d.seiten.some(s=>s.text))
+    for(const s of d.seiten) assert.equal(s.link,d.quelle+'#page='+s.nr)
+  }
+  const baum = lokal('Darf ich einen Baum fällen?').result.structuredContent
+  assert.deepEqual(baum.fundstellen,[])
+  assert.deepEqual(baum.ortsrecht.map(d=>d.id),['baumschutzsatzung'])
+  assert.match(baum.ortsrecht[0].seiten[0].text,/Verbotene Maßnahmen/)
+  assert.match(baum.ortsrecht[0].hinweis,/50.000,00 EUR/)
+  assert.match(baum.ortsrecht[0].seiten.find(s=>s.nr===1).text,/mindestens 80 cm/)
+  for(const [frage,id,seite] of [
+    ['§ 11 Hauptsatzung','hauptsatzung',15],
+    ['Wann muss ich Schnee räumen?','strassenreinigung',7],
+    ['Was kostet die Hundesteuer?','hundesteuersatzung',4],
+    ['Einwohnerfragestunde','hauptsatzung',11],
+    ['Haushaltssatzung 2026','haushalt-2026',2],
+  ]) {
+    const [doc] = lokal(frage).result.structuredContent.ortsrecht
+    assert.equal(doc.id,id)
+    assert.equal(doc.seiten[0].nr,seite)
+  }
+})
+test('Abgrenzung von Orts- und Landesrecht', () => {
+  assert.equal(rpc(liste).result.tools[1].annotations.readOnlyHint,true)
+  const ort = lokal('§ 6','baumschutzsatzung').result.structuredContent
+  assert.match(ort.ortsrecht[0].seiten[0].text,/Ausnahmen und Befreiungen/)
+  assert.deepEqual(ort.fundstellen,[])
+  assert.equal(lokal('§ 6').result.structuredContent.fundstellen[0].nr,'6')
+  for (const f of ['§ 999','xyzzy','§ 35','Wann bin ich befangen?']) assert.deepEqual(lokal(f).result.structuredContent.ortsrecht,[])
+  assert.equal(lokal('§ 6','../').error.code,-32602)
+  assert.equal(lokal('Hund',null).error.code,-32602)
+})
+test('Zahlbeträge bleiben mit Tabellenzeilen verbunden', () => {
+  const seite = (id,nr) => daten.ortsrecht.find(d=>d.id===id).seiten.find(s=>s.nr===nr).text
+  assert.match(seite('hebesatzung',1),/Gewerbesteuer – 400 v. H./)
+  assert.match(seite('hauptsatzung',15),/OT Riechheim – 205,00 €/)
+  assert.match(seite('gemeinderaeume',1),/Gemeinschaftszimmer Gügleben – 35,00 €/)
+  assert.match(seite('hundesteuersatzung',4),/ersten Hund 30,00 € für den zweiten Hund 50,00 €/)
+  assert.match(seite('sondernutzungsgebuehren',7),/3.09 .*Informationsstände .*3,50 p\/T/)
+})
