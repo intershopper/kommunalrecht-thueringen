@@ -4,7 +4,7 @@ type Bestand = { stand: string; quelle: string; normen: Norm[] }
 type Regel = [RegExp, string, string, string[]]
 const themen: Regel[] = [
   [/umlauf|schriftlich abstimm/, '§ 36a Abs. 2 und 3, § 40 Abs. 3',
-    'Ein Umlaufbeschluss setzt unter anderem eine festgestellte Notlage voraus. Auch eine Videositzung muss unmöglich und der Beschluss unaufschiebbar sein. Drei Viertel der Mitglieder müssen dem Verfahren zustimmen. Wahlen sind ausgeschlossen. Beachten Sie auch Antrag und Bekanntmachung.', ['36a','40']],
+    'Ein Umlaufbeschluss setzt unter anderem eine festgestellte Notlage voraus. Auch eine Sitzung per Video muss unmöglich und der Beschluss unaufschiebbar sein. Drei Viertel der Mitglieder müssen dem Verfahren zustimmen. Wahlen sind ausgeschlossen. Beachten Sie auch Antrag und Bekanntmachung.', ['36a','40']],
   [/befangen|interessenkonflikt|persönlich.{0,6}beteilig|verwandt|mitstimmen/, '§ 38 Abs. 1 bis 3',
     'Ein unmittelbarer persönlicher Vor- oder Nachteil kann Beratung und Abstimmung ausschließen. Der Betroffene muss die Umstände vor der Beratung offenlegen. Der Gemeinderat entscheidet in seiner Abwesenheit. Prüfen Sie den Personenkreis und die Ausnahmen, besonders bei Wahlen.', ['38']],
   [/eilentscheid|dringlichkeitsentscheid|bürgermeister.{0,45}(im notfall|dringend)/, '§ 30',
@@ -23,7 +23,7 @@ const themen: Regel[] = [
     'Eine Fraktion oder ein Viertel der Ratsmitglieder kann einen Tagesordnungspunkt für die nächste Sitzung schriftlich beantragen. Beachten Sie die Ausnahme für bereits beratene Themen sowie die besonderen Regeln für Ergänzungen während der Sitzung.', ['35']],
   [/beschlussfähig|quorum/, '§ 36',
     'Regulär müssen alle zu Ladenden ordnungsgemäß geladen und die Mehrheit der Mitglieder anwesend und stimmberechtigt sein. Für eine zweite Einladung und persönliche Beteiligung gelten Sonderregeln.', ['36','38']],
-  [/geheim.{0,18}(abstimm|wahl)|stimmengleich|mehrheit|enth[aä]lt/, '§ 39 Abs. 1 und 2',
+  [/geheim.{0,18}(abstimm|wahl)|stimmengleich|mehrheit|stimmenthalt|enthalten.{0,12}abstimm/, '§ 39 Abs. 1 und 2',
     'Für Beschlüsse zählt regelmäßig die Mehrheit der Ja- und Nein-Stimmen. Bei Gleichstand ist der Antrag abgelehnt. Enthaltungen sind zulässig. Wahlen und gesetzlich vorgeschriebene besondere Mehrheiten sind gesondert zu betrachten.', ['39','36']],
   [/(öffentlich|zuschau|zuhör|besuch|teilnehm|dabei sein|ausschluss).{0,55}(sitzung|gemeinderat tagt)|(sitzung|gemeinderat tagt).{0,55}(öffentlich|zuschau|zuhör|besuch|teilnehm|dabei sein|ausschluss)/, '§ 40 Abs. 1',
     'Gemeinderatssitzungen sind grundsätzlich öffentlich. Das Wohl der Allgemeinheit oder berechtigte Interessen Einzelner können entgegenstehen. Über den Ausschluss der Öffentlichkeit berät und entscheidet der Rat nicht öffentlich.', ['40','35']],
@@ -35,20 +35,22 @@ const themen: Regel[] = [
     'Ein Bürgerbegehren kann Angelegenheiten des eigenen Wirkungskreises betreffen. Einzelheiten und weitere Voraussetzungen regelt das ThürEBBG außerhalb dieser Sammlung.', ['17','2']],
 ]
 
-const ignorieren = new Set(('aber als auch auf aus bei bis das dem den der des die durch ein eine einer einen einem eines für gegen haben hat ich ihre kann können könnte man mit muss müssen nach oder sind sich sie soll sollen ist und uns von vor wann warum was welche welcher welchen welchen wer wie wird wir zur zum darf dürfen dürften wenn über thürko thüringer kommunalordnung').split(' '))
+const ignorieren = new Set(('aber als auch auf aus bei bis das dem den der des die durch ein eine einer einen einem eines für gegen haben hat ich ihre kann können könnte man mit muss müssen nach oder sind sich sie soll sollen ist und uns von vor wann warum was welche welcher welchen wer wie wird wir zur zum darf dürfen dürften wenn über thürko thüringer kommunalordnung').split(' '))
 
 function suchen(daten: Bestand, eingabe: string) {
   const frage = eingabe.toLowerCase().trim().replace(/\s+/g,' ')
-  const nummer = frage.match(/(?:§+|paragraf|paragraph)\s*(\d+[a-z]?)\b/)?.[1] ??
-    frage.match(/^(\d+[a-z]?)$/)?.[1]
+  // Auch Schreibweisen wie „§ 130 b“ und „35 Abs. 1“ müssen eindeutig sein.
+  const nummer = (frage.match(/(?:§+|paragraf|paragraph)\s*(\d+ ?[a-z]?)\b/)?.[1] ??
+    frage.match(/^(\d+ ?[a-z]?)(?= ?(?:abs\b|absatz\b|thürko\b|$))/)?.[1])?.trim().replace(' ','')
   const abs = frage.match(/(?:absatz|abs\.?)\s*(\d+[a-z]?)/)?.[1]
-  const thema = nummer || /kreistag|landrat|landkreis|ortsteilrat|ortschaftsrat|ausschuss/.test(frage)
+  const anderesGesetz = /\b(bgb|stgb|baugb|gg|dsgvo|vwvfg|thürebbg|thürkwg)\b/.test(frage) && !frage.includes('thürko')
+  const thema = nummer || anderesGesetz || /kreistag|landrat|landkreis|ortsteilrat|ortschaftsrat|ausschuss/.test(frage)
     ? undefined : themen.find(([muster]) => muster.test(frage))
   const woerter = [...new Set(frage.match(/[a-zäöüß]{3,}/g) ?? [])].filter(w => !ignorieren.has(w))
-  const treffer = daten.normen.map(norm => {
+  const treffer = anderesGesetz ? [] : daten.normen.map(norm => {
     const titel = norm.titel.toLowerCase()
     const volltext = norm.text.toLowerCase()
-    const absatz = nummer && abs ? norm.text.split(/\n\n(?=\(\d+[a-z]?\) )/).find(t => t.startsWith('('+abs+') ')) : undefined
+    const absatz = norm.nr === nummer && abs ? norm.text.split(/\n\n(?=\(\d+[a-z]?\) )/).find(t => t.startsWith('('+abs+') ')) : undefined
     let punkte = 0
     if (nummer) punkte = norm.nr === nummer && (!abs || absatz) ? 1 : 0
     else if (thema) {
@@ -62,6 +64,7 @@ function suchen(daten: Bestand, eingabe: string) {
   }).filter(x => x.punkte > 0).sort((a,b) => b.punkte-a.punkte).slice(0,5)
   const fundstellen = treffer.map(({norm,absatz}) => ({
     ...norm, auszug: absatz ?? '',
+    warnung: norm.nr === '130b' ? 'Absätze 10 und 11 sind für nichtig erklärt. Siehe Fußnote.' : '',
     link: 'https://www.landesrecht.online/TH/Th%C3%BCrKO/' + norm.nr,
   }))
   return {
@@ -83,7 +86,7 @@ const werkzeug = {
   annotations: {readOnlyHint:true, destructiveHint:false, openWorldHint:false},
 }
 
-type Nachricht = {jsonrpc: string; id?: string|number; method: string; params?: {protocolVersion?:string; name?:string; arguments?:{frage?:string}}}
+type Nachricht = {jsonrpc: string; id?: string|number; method: string; params?: {protocolVersion?:string; clientInfo?:{name:string;version:string}; capabilities?:object; name?:string; arguments?:{frage?:string}}}
 
 export function server(daten: Bestand) {
   let bereit = false

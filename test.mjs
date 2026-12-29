@@ -22,6 +22,9 @@ test('Alle Normen sind einzeln adressierbar', () => {
     assert.equal(treffer.text,norm.text)
   }
   assert.match(fragen('§ 130b Abs. 11').fundstellen[0].text,/für nichtig erklärt/)
+  assert.match(fragen('§ 130 b Abs. 10').fundstellen[0].warnung,/nichtig/)
+  assert.equal(fragen('35 Abs. 1').fundstellen[0].nr,'35')
+  assert.deepEqual(fragen('§ 29 BauGB').fundstellen,[])
   assert.match(fragen('§ 124').fundstellen[0].titel,/aufgehoben/)
   assert.match(fragen('§ 29 Abs. 2').fundstellen[0].auszug,/2\. die Angelegenheiten/)
   assert.match(fragen('§ 15 Abs. 1a').fundstellen[0].auszug,/Einwohnerfragestunde/)
