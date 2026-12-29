@@ -1,0 +1,123 @@
+// Lesender MCP-Server. Dieselbe Implementierung läuft im Portal und über stdio.
+type Norm = { nr: string; titel: string; text: string }
+type Bestand = { stand: string; quelle: string; normen: Norm[] }
+type Regel = [RegExp, string, string, string[]]
+const themen: Regel[] = [
+  [/umlauf|schriftlich abstimm/, '§ 36a Abs. 2 und 3, § 40 Abs. 3',
+    'Ein Umlaufbeschluss setzt unter anderem eine festgestellte Notlage voraus. Auch eine Videositzung muss unmöglich und der Beschluss unaufschiebbar sein. Drei Viertel der Mitglieder müssen dem Verfahren zustimmen. Wahlen sind ausgeschlossen. Beachten Sie auch Antrag und Bekanntmachung.', ['36a','40']],
+  [/befangen|interessenkonflikt|persönlich.{0,6}beteilig|verwandt|mitstimmen/, '§ 38 Abs. 1 bis 3',
+    'Ein unmittelbarer persönlicher Vor- oder Nachteil kann Beratung und Abstimmung ausschließen. Der Betroffene muss die Umstände vor der Beratung offenlegen. Der Gemeinderat entscheidet in seiner Abwesenheit. Prüfen Sie den Personenkreis und die Ausnahmen, besonders bei Wahlen.', ['38']],
+  [/eilentscheid|dringlichkeitsentscheid|bürgermeister.{0,45}(im notfall|dringend)/, '§ 30',
+    'Der Bürgermeister kann anstelle des Rates oder Ausschusses entscheiden, wenn ein Aufschub bis zur Sitzung der Gemeinde Nachteile bringen kann und kein Beschluss nach § 36a gefasst wird. Gründe und Erledigung sind den Ratsmitgliedern unverzüglich mitzuteilen.', ['30','36a']],
+  [/einwohnerfrage|bürgerfrage|fragen? (an den gemeinderat|stellen)|fragestunde/, '§ 15 Abs. 1a',
+    'Der Gemeinderat soll Einwohnern in öffentlichen Sitzungen Gelegenheit für Fragen und Vorschläge zu Gemeindeangelegenheiten geben. Einzelheiten stehen in der Hauptsatzung.', ['15']],
+  [/protokoll|niederschrift/, '§ 42 Abs. 3',
+    'Bürger können die Niederschriften öffentlicher Sitzungen bei der Gemeindeverwaltung einsehen. Für Ratsmitglieder gelten weitergehende Rechte. Die Vorschrift allein klärt keine Veröffentlichung im Internet.', ['42','40']],
+  [/akteneinsicht|auskunftsrecht|auskunft.{0,32}bürgermeister/, '§ 22 Abs. 3',
+    'Bei der Kontrolle des Beschlussvollzugs kann der Gemeinderat Auskunft und Akteneinsicht verlangen. Verlangt ein Viertel seiner Mitglieder dies, muss der Rat tätig werden. Für die Einsicht beauftragt er Ausschüsse oder bestimmte Ratsmitglieder. Individuelle Ansprüche sind gesondert zu prüfen.', ['22']],
+  [/einlad|ladungsfrist|einberufungsfrist/, '§ 35 Abs. 2, 3 und 7',
+    'Zwischen Zugang der Einladung und Sitzung müssen regulär vier volle Kalendertage liegen. Bei Dringlichkeit gelten besondere Voraussetzungen. Prüfen Sie auch die Vorgaben für eine elektronische Einladung.', ['35']],
+  [/sondersitz|zusätzlich.{0,8}sitz|einberuf|sitzung.{0,24}(verlang|beantrag|erzwing)|wie oft.{0,50}(sitz|tag)/, '§ 35 Abs. 1 und 7',
+    'Der Bürgermeister beruft den Rat ein. Ein Viertel der Ratsmitglieder kann schriftlich mit Angabe des Gegenstands die unverzügliche Einberufung verlangen. Wurde er in den letzten drei Monaten bereits beraten, muss sich die Sach- oder Rechtslage wesentlich geändert haben. Regulär soll der Rat mindestens vierteljährlich tagen.', ['35']],
+  [/tagesordnung/, '§ 35 Abs. 4 bis 7',
+    'Eine Fraktion oder ein Viertel der Ratsmitglieder kann einen Tagesordnungspunkt für die nächste Sitzung schriftlich beantragen. Beachten Sie die Ausnahme für bereits beratene Themen sowie die besonderen Regeln für Ergänzungen während der Sitzung.', ['35']],
+  [/beschlussfähig|quorum/, '§ 36',
+    'Regulär müssen alle zu Ladenden ordnungsgemäß geladen und die Mehrheit der Mitglieder anwesend und stimmberechtigt sein. Für eine zweite Einladung und persönliche Beteiligung gelten Sonderregeln.', ['36','38']],
+  [/geheim.{0,18}(abstimm|wahl)|stimmengleich|mehrheit|enth[aä]lt/, '§ 39 Abs. 1 und 2',
+    'Für Beschlüsse zählt regelmäßig die Mehrheit der Ja- und Nein-Stimmen. Bei Gleichstand ist der Antrag abgelehnt. Enthaltungen sind zulässig. Wahlen und gesetzlich vorgeschriebene besondere Mehrheiten sind gesondert zu betrachten.', ['39','36']],
+  [/(öffentlich|zuschau|zuhör|besuch|teilnehm|dabei sein|ausschluss).{0,55}(sitzung|gemeinderat tagt)|(sitzung|gemeinderat tagt).{0,55}(öffentlich|zuschau|zuhör|besuch|teilnehm|dabei sein|ausschluss)/, '§ 40 Abs. 1',
+    'Gemeinderatssitzungen sind grundsätzlich öffentlich. Das Wohl der Allgemeinheit oder berechtigte Interessen Einzelner können entgegenstehen. Über den Ausschluss der Öffentlichkeit berät und entscheidet der Rat nicht öffentlich.', ['40','35']],
+  [/(beschl[uü]ss|beschluss).{0,40}(veröffent|bekannt|öffentlich)|(veröffent|bekannt).{0,40}beschl[uü]ss/, '§ 40 Abs. 2 und 3',
+    'Beschlüsse aus öffentlicher Sitzung sind unverzüglich ortsüblich bekannt zu machen. Bei nicht öffentlichen Beschlüssen entscheidet der Rat, wann die Geheimhaltungsgründe entfallen sind. Für Umlaufbeschlüsse gelten eigene Vorgaben.', ['40']],
+  [/bürgermeister.{0,70}(allein|selbst|auftrag|vergeb|vergab|ohne|eigenständig)|auftrag.{0,45}bürgermeister/, '§ 29 Abs. 2 und 4, § 22 Abs. 3',
+    'Die Zuständigkeit hängt von der Aufgabe und einer möglichen Übertragung ab. Bei laufenden eigenen Angelegenheiten sind grundsätzliche Bedeutung und erhebliche Verpflichtungen zu prüfen. Ein Betrag allein genügt nicht. Prüfen Sie Hauptsatzung, Beschlüsse, Haushalts- und Vergaberecht.', ['29','22','26']],
+  [/bürgerbegehren|bürgerentscheid|ratsreferendum/, '§ 17',
+    'Ein Bürgerbegehren kann Angelegenheiten des eigenen Wirkungskreises betreffen. Einzelheiten und weitere Voraussetzungen regelt das ThürEBBG außerhalb dieser Sammlung.', ['17','2']],
+]
+
+const ignorieren = new Set(('aber als auch auf aus bei bis das dem den der des die durch ein eine einer einen einem eines für gegen haben hat ich ihre kann können könnte man mit muss müssen nach oder sind sich sie soll sollen ist und uns von vor wann warum was welche welcher welchen welchen wer wie wird wir zur zum darf dürfen dürften wenn über thürko thüringer kommunalordnung').split(' '))
+
+function suchen(daten: Bestand, eingabe: string) {
+  const frage = eingabe.toLowerCase().trim().replace(/\s+/g,' ')
+  const nummer = frage.match(/(?:§+|paragraf|paragraph)\s*(\d+[a-z]?)\b/)?.[1] ??
+    frage.match(/^(\d+[a-z]?)$/)?.[1]
+  const abs = frage.match(/(?:absatz|abs\.?)\s*(\d+[a-z]?)/)?.[1]
+  const thema = nummer || /kreistag|landrat|landkreis|ortsteilrat|ortschaftsrat|ausschuss/.test(frage)
+    ? undefined : themen.find(([muster]) => muster.test(frage))
+  const woerter = [...new Set(frage.match(/[a-zäöüß]{3,}/g) ?? [])].filter(w => !ignorieren.has(w))
+  const treffer = daten.normen.map(norm => {
+    const titel = norm.titel.toLowerCase()
+    const volltext = norm.text.toLowerCase()
+    const absatz = nummer && abs ? norm.text.split(/\n\n(?=\(\d+[a-z]?\) )/).find(t => t.startsWith('('+abs+') ')) : undefined
+    let punkte = 0
+    if (nummer) punkte = norm.nr === nummer && (!abs || absatz) ? 1 : 0
+    else if (thema) {
+      const stelle = thema[3].indexOf(norm.nr)
+      if (stelle >= 0) punkte = 10 - stelle
+    } else for (const wort of woerter) {
+      const stamm = wort.length > 5 ? wort.replace(/(ern|en|er|es|e|n|s)$/, '') : wort
+      punkte += titel.includes(stamm) ? 8 : volltext.includes(stamm) ? 1 : 0
+    }
+    return {norm, punkte, absatz}
+  }).filter(x => x.punkte > 0).sort((a,b) => b.punkte-a.punkte).slice(0,5)
+  const fundstellen = treffer.map(({norm,absatz}) => ({
+    ...norm, auszug: absatz ?? '',
+    link: 'https://www.landesrecht.online/TH/Th%C3%BCrKO/' + norm.nr,
+  }))
+  return {
+    stand: daten.stand, quelle: daten.quelle,
+    bezug: thema?.[1] ?? '',
+    hinweis: thema?.[2] ?? (fundstellen.length
+      ? 'Lesen Sie die Fundstellen im Zusammenhang. Aus den Treffern allein ergibt sich keine Erlaubnis.'
+      : 'Keine passende Fundstelle gefunden. Versuchen Sie einen anderen Begriff oder eine Paragraphennummer. Die Frage bleibt offen.'),
+    grenze: 'Unamtliche Arbeitsfassung. Keine verbindliche Rechtsberatung. Aktuelles Landesrecht, örtliche Satzungen und weitere Vorschriften prüfen.',
+    fundstellen,
+  }
+}
+
+export type Antwort = ReturnType<typeof suchen>
+const werkzeug = {
+  name: 'thuerko_fragen',
+  description: 'Sucht in der ThürKO nach Frage, Stichwort oder § mit Absatz. Arbeitshinweise getrennt vom Wortlaut. Keine verbindliche Rechtsauskunft.',
+  inputSchema: {type:'object', properties:{frage:{type:'string',minLength:1,maxLength:500}},required:['frage'],additionalProperties:false},
+  annotations: {readOnlyHint:true, destructiveHint:false, openWorldHint:false},
+}
+
+type Nachricht = {jsonrpc: string; id?: string|number; method: string; params?: {protocolVersion?:string; name?:string; arguments?:{frage?:string}}}
+
+export function server(daten: Bestand) {
+  let bereit = false
+  let gestartet = false
+  return (anfrage: Nachricht) => {
+    const basis = { jsonrpc:'2.0', id:anfrage?.id ?? null }
+    const fehler = (code:number,message:string) => ({...basis,error:{code,message}})
+    if (!anfrage || anfrage.jsonrpc !== '2.0' || typeof anfrage.method !== 'string')
+      return fehler(-32600,'Ungültige Anfrage')
+    const {id,method,params} = anfrage
+    if (id === undefined) {
+      if (method === 'notifications/initialized' && gestartet) bereit = true
+      return
+    }
+    if (method === 'ping') return {...basis,result:{}}
+    if (method === 'initialize') {
+      gestartet = true
+      const version = params?.protocolVersion ?? ''
+      return {...basis,result:{
+        protocolVersion:['2025-11-25','2025-06-18','2025-03-26','2024-11-05'].includes(version) ? version : '2025-11-25',
+        capabilities:{tools:{}}, serverInfo:{name:'thuerko',version:'1.0.0'},
+      }}
+    }
+    if (!bereit) return fehler(-32002,'Initialisierung fehlt')
+    if (method === 'tools/list') return {...basis,result:{tools:[werkzeug]}}
+    if (method !== 'tools/call') return fehler(-32601,'Unbekannte Methode')
+    const frage = params?.arguments?.frage
+    if (params?.name !== werkzeug.name || typeof frage !== 'string' || !frage.trim() ||
+        frage.length > 500 || Object.keys(params.arguments ?? {}).length !== 1)
+      return fehler(-32602,'Werkzeug und Frage prüfen (1 bis 500 Zeichen)')
+    const antwort = suchen(daten, frage)
+    return {...basis,result:{
+      structuredContent:antwort,
+      content:[{type:'text',text:JSON.stringify(antwort)}],
+    }}
+  }
+}
